@@ -16,12 +16,12 @@ use Magento\Framework\Escaper;
 
 $item = $block->getItem();
 $missingQuantity = $item === null ? 0 : $block->getMissingQuantity($item);
+$postData = $item === null ? '' : $block->getPostData($item, $missingQuantity);
 ?>
 <?php if ($item !== null && $missingQuantity > 0): ?>
     <div class="cart-pack-upsell">
-        <button type="button"
-                data-cart-pack-upsell="<?= $escaper->escapeHtmlAttr($block->getPostData($item, $missingQuantity)) ?>"><?=
-            $escaper->escapeHtml($block->getHint($item, $missingQuantity))
-            ?></button>
+        <button type="button" data-cart-pack-upsell="<?= $escaper->escapeHtmlAttr($postData) ?>">
+            <?= $escaper->escapeHtml($block->getHint($item, $missingQuantity)) ?>
+        </button>
     </div>
 <?php endif; ?>

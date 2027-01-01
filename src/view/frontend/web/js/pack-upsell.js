@@ -12,6 +12,7 @@ document.addEventListener('click', function (event) {
     const button = event.target instanceof Element ? event.target.closest('[data-cart-pack-upsell]') : null;
 
     if (button) {
+        // eslint-disable-next-line infrangible/known-window-properties -- Hyvä writes it into its pages
         window.hyva.postForm(JSON.parse(button.dataset.cartPackUpsell));
     }
 });
